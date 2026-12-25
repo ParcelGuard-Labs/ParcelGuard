@@ -1,0 +1,35 @@
+ParcelGuard 4.1  |  Local freight audit
+======================================
+
+启动与演示
+1. 先完整解压。Mac 双击 Start ParcelGuard.command，Windows 双击 System 内的 Start ParcelGuard.bat。需要 Python 3.10 或更新版本。首次缺少 openpyxl 时需联网安装。请保持终端打开，结束按 Ctrl+C。若 Mac 无法双击，在解压目录打开终端运行 bash "Start ParcelGuard.command"。
+2. 首次启动是空白数据库。点 Load Demo Workspace 即可恢复 2026 年 10 月和 11 月。已有数据时，先到 File Upload → Workspace → Export ZIP 备份，再加载演示。加载会替换当前合同、模板和业务数据。Clear Workspace 只清空交易和案件，保留合同与模板。
+3. 查看 11 月。疑似多收 S$228.30，占审计支出 2.02%。选择 File Upload → Choose Files，打开 Sample Dataset → 2026-12 - Full Month，一次选中五个 Excel，点 Run Audit。每月只需导入一次。
+4. 12 月的 1,200 票中有 106 个案件，疑似多收 S$401.50，占 3.60%。打开 CASE00142 查看 S$3 基础运费差额与 S$5 超尺寸费。复核两行即可增加 S$8 确认金额。录入已核实的退款或抵扣后，实际追回金额才会增加。
+5. 选 All Periods 查看三个月的累计结果。首次导入后，审计支出 S$33,673.80，疑似多收 S$934.40，已确认 S$452.90，已追回 S$340.80。Last 3 Months 统计最近一个已导入账期及之前两个月。管理层 PPT 在 Report Center 导出。
+
+生成整月样本
+Mac 双击 Generate Samples.command，Windows 双击 System 内的 Generate Samples.bat。输入首月、末月（YYYY-MM）、每家每月票数、异常率及整数种子。异常率接受 2.5 或 2.5%，留空使用自动场景，0 为无异常。每家按票数乘以指定异常率四舍五入。相同参数、合同和模板可以复现相同的业务记录。
+样本存入 Sample Dataset / YYYY-MM - Full Month，已有同名文件夹会自动加序号。每次只导入同月的一套样本。安装包只提供 2026-12 - Full Month。10 月和 11 月各覆盖 15 天，12 月覆盖 31 天。若切换同月版本，请先 Export ZIP 备份，再清空交易或重载演示。
+自然月以揽收月份为准。部分订单在上月下单，四家物流商分别于次月 1、3、5、7 日开票。看板按 period_end 所在月汇总，计价按合同指定的下单日或揽收日，申诉期限从收到发票之日算起。整月工作区的模拟日期随最新收票日推进。半月和整月覆盖范围不同时，金额不直接计算环比。
+shipments 表新增选填列 order_no，一笔订单可对应多个运单。逐票核验仍优先匹配物流商、账户及 tracking_no，必要时使用唯一的 shared_ref。订单号仅用于查找和追溯，旧模板仍可用。内部复核 Excel 的 Evidence 工作表列出订单和日期。
+
+增加物流商与合同
+用 Approver 身份打开 File Upload → Carrier Templates → Add Carrier。输入名称、唯一 ID 和账户。可读取样本的表头，确认所有对应列后保存。要求 invoice_headers 和 invoice_charges 两个工作表，首行为列名。随后点 Add Contract，核对起止日期、计价日和价格。可复制已有费率结构并修改，或展开 Import a Contract from Excel，下载该物流商的四表模板后修改并导入。计价支持标准和加急、重量分档、体积重、超尺寸与地区附加费。新增的承运商在合同覆盖所选月份后才会出现在新样本中。
+
+续约使用 Rate Configuration → New Version。相同物流商和账户续约时，旧合同会在新版本生效前一天截止。改变历史核验结果的操作会被拦截。导出工作区可在其他电脑上恢复同一份进度，不能合并或实时同步。演示工作区使用含 2027 年续约的四家预置合同，加载前请备份自定义设置。
+
+课堂范围
+合同与记录均为模拟。原课堂快照的演示日为 2026-12-15。导入 12 月整月数据后，模拟日期推进至 2027-01-08。预置合同覆盖 2025-09 至 2027-12。生成器只在合同生效范围内建样。10 月故意保留 1 个未按期提交的案件。已提交案件在提交或收到回复 7 天后提醒跟进。金额以新加坡元计，不含 GST。角色切换、发信、回复及收款均为本机演示。仅导入可信文件。
+
+English quick start
+-------------------
+Extract the entire folder. Run Start ParcelGuard.command on Mac or System / Start ParcelGuard.bat on Windows. Python 3.10+ with SQLite is required. The launcher installs openpyxl in a local virtual environment if missing. Keep the terminal open. You may also run python System/bootstrap.py from the extracted folder.
+
+On a new installation choose Load Demo Workspace. It replaces the workspace, including custom contracts. Export a backup first if needed. Inspect November, then select all five Excel files from Sample Dataset / 2026-12 - Full Month under File Upload. Click Run Audit and open CASE00142. The billed base fee exceeds the calculated fee by S$3. The unsupported oversize fee adds S$5. Confirm both amounts and record a dispute. Only verified payments or offsets increase Actual Recovery. Before review, December shows 1,200 shipments and S$401.50 in potential overcharges (3.60% of S$11,138.50). Switch to All Periods for the three-period totals and Report Center for the management deck.
+
+Run Generate Samples.command on Mac or System / Generate Samples.bat on Windows. Enter the first and last month, shipments per carrier, optional error rate and seed. A blank rate creates a mix of anomalies. Zero creates clean bills. Both 2.5 and 2.5% mean 2.5 percent. Results go into Sample Dataset under YYYY-MM - Full Month. The included December set covers all 31 days. The October and November demo periods each cover 15 days. Use only one version for the same month. Keep one version per month in each audit workspace. For a repeatable test run python System/bootstrap.py generator --start 2027-01 --end 2027-12 --count 300 --seed 42.
+
+Use File Upload / Carrier Templates to register a unique carrier and its two invoice sheets. Check the field mapping before saving. Add Contract accepts terms on screen or one contract workbook. The sample generator reads active rates and registered default accounts. New Version preserves existing audits and blocks retrospective changes. The four preset carriers have contract coverage through December 2027. Use Export ZIP before restoring a demo or backup. Clear Workspace retains the current contracts and carrier templates. Each copy uses its own local SQLite database.
+
+The original demo uses 15 December 2026. New samples cover the calendar month of pickup, including orders placed earlier. Invoices are issued in the following month. Service periods follow period_end. The simulation advances to the latest invoice receipt. An optional order_no can link multiple shipments. Use tracking_no for matching. A carrier shipment flag rate above 3% turns the bar red. Potential overcharges above 2.5% of spend turn orange, reaching red at 5%. Follow-up reminders use seven days from submission or response. All records are synthetic. Only use trusted workbooks and backups.
