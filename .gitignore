@@ -1,0 +1,20 @@
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+__pycache__/
+*.py[cod]
+.venv/
+.env
+
+~$*
+
+System/database/
+*.db
+*.db-*
+*.sqlite*
+
+ParcelGuard_Workspace*.zip
+
+Sample Dataset/*
+!Sample Dataset/2026-12 - Full Month/
