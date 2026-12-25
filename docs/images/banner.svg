@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="258" viewBox="0 0 1200 258"><g font-family="Helvetica Neue, Arial, sans-serif"><defs><linearGradient id="sea" x2="1" y2=".6"><stop stop-color="#102e2d"/><stop offset="1" stop-color="#23544d"/></linearGradient><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#96bfad" opacity=".38"/></pattern></defs>
+<rect x="0" y="0" width="1200" height="258" rx="22" fill="url(#sea)" stroke="none"/>
+<rect x="689" y="0" width="496" height="258" rx="20" fill="url(#dots)" stroke="none"/>
+<path d="M684 201h72c65 0 20-143 98-143h74m73 143h36c68 0 17-150 89-150h52" stroke="#b0cec0" fill="none" stroke-width="2.4" stroke-dasharray="6 9"/>
+<g transform="translate(863 25)">
+<path d="M0 49 100 0l100 49v107l-100 51L0 156Z" fill="#457970"/>
+<path d="M0 49 100 0l100 49-100 50Z" fill="#ecc79e"/>
+<path d="M100 99l100-50v107l-100 51Z" fill="#133734"/>
+<path d="M35 32 135 82v39l27-14V68L62 19Z" fill="#ffecd3"/>
+<path d="M0 49 100 0l100 49v107l-100 51L0 156ZM0 49l100 50 100-50M100 99v108" stroke="#e2f0e9" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<path d="M19 108l56 28v34l-56-28Z" fill="#ecf2e6"/>
+<path d="M27 120v19m5-16v19m8-15v19m6-16v19m4-17v19m10-14v19m7-15v19" stroke="#173e36" stroke-width="3"/>
+<circle cx="192" cy="144" r="44" fill="#133734" stroke="#a6dbbd" stroke-width="3"/><path d="M172 144l15 14 25-30" stroke="#afe8ce" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="684" cy="201" r="5" fill="#efc798"/><circle cx="1178" cy="51" r="5" fill="#efc798"/>
+<text x="56" y="56" font-size="17" font-weight="650" fill="#e9c393" letter-spacing="2.8" text-anchor="start">FREIGHT AUDIT  /  RECOVERY TRACKING</text>
+<text x="51" y="150" font-size="86" font-weight="750" fill="#fffcf3" letter-spacing="-3.9" text-anchor="start">ParcelGuard</text>
+<text x="55" y="207" font-size="26" font-weight="400" fill="#d6eae2" letter-spacing="-0.25" text-anchor="start">Check invoices. Review charges. Track refunds.</text></g></svg>
